@@ -28,7 +28,7 @@ function MoneyScrapItem(p: player, i: item):
     if checkIsScrapping({_p}) is true:
         send action bar "&e&lSCRAPPING → &fYou cannot &escrap &fanother item while scrapping!" to {_p}
         stop
-    set {_price} to int tag "exclusion:sell_price" of custom nbt of {_i}
+    set {_price} to int tag "exclusion:scrap_price" of custom nbt of {_i}
     if {_price} is not set:
         send action bar "&e&lSCRAPPING → &fThis item can't be &escrapped&f!" to {_p}
         stop
@@ -36,17 +36,19 @@ function MoneyScrapItem(p: player, i: item):
     
     set {_amount} to amount of {_i}
     set {_priceWithoutLoss} to {_price} * {_amount}
-    set {_loss} to {_priceWithoutLoss} / {jobs::scrapping::upgrades::efficiency::%uuid of {_p}%} ? 2
+    if {jobs::scrapping::upgrades::efficiency::%uuid of {_p}%} is not set:
+        set {jobs::scrapping::upgrades::efficiency::%uuid of {_p}%} to 2
+    set {_loss} to {_priceWithoutLoss} / {jobs::scrapping::upgrades::efficiency::%uuid of {_p}%} 
     set {_total} to {_priceWithoutLoss} - {_loss}
     set {_speed} to {scrapping::upgrades::speed::%uuid of {_p}%} ? 1
     
-    set {_time} to ceil(({_price} * 0.5)/ speed)
+    set {_time} to ceil(({_price} * 0.5) / {_speed})
     set {_payout} to {_total} / {_time}
     send "&e&lSCRAPPING &7→ &fScrapping started....." to {_p}
     close {_p}'s inventory
     loop {_time} times:
         set {_percent} to round(loop-value / {_time} * 100)
-        send action bar "&e&lSCRAPPING &7→ &fScrapped &e%%%{_percent}%" to {_p}
+        send action bar "&e&lSCRAPPING &7→ &fScrapped &e%{_percent}%%%" to {_p}
         wait 1 seconds
     send action bar "" to {_p}
     
@@ -61,7 +63,7 @@ on inventory click:
         cancel event
         if event-slot is 40:
             set {_item} to slot 13 of event-inventory
-            set {_mode} to slot 4 of event-inventory
+            set {_mode} to slot 49 of event-inventory
             if lore of {_mode} contains "&a<< MONEY MODE":
                 MoneyScrapItem(player, {_item})
             else:
@@ -69,9 +71,9 @@ on inventory click:
         if event-slot is 49:
             set {_mode} to event-item
             if lore of {_mode} contains "&a<< MONEY MODE":
-                set slot 49 of player's current inventory to snowball with lore "&8Option", "", "&c<< MONEY MODE" and "&a<< SCRAPS MODE"
+                set slot 49 of player's current inventory to snowball with name "&a&lMODE"  with lore "&8Option", "", "&c<< MONEY MODE" and "&a<< SCRAPS MODE"
                 stop
-            set slot 49 of player's current inventory to snowball with lore "&8Option", "", "&a<< MONEY MODE" and "&c<< SCRAPS MODE"
+            set slot 49 of player's current inventory to snowball with name "&a&lMODE" with lore "&8Option", "", "&a<< MONEY MODE" and "&c<< SCRAPS MODE"
         if event-slot is 13:
             if event-item is lime stained glass pane:
                 stop
@@ -122,25 +124,26 @@ command /scrapprice [<integer>]:
         send components {_c} to command sender
         set int tag "exclusion:scrap_price" of custom nbt of player's tool to arg-1
 
-command /scrapvalue [<integer>]:
+command /scrapvalue [<integer>] [<integer>]:
     permission: exclusion.scrapvalue
     trigger:
         if player's tool is air:
             send "&b&lKITDEV &7→ &fYou are not able to set a &eSell price &ffor this item!"
             stop
-        if arg-1 is not set:
+        if arg-1 or arg-2 is not set:
             send "&b&lKITDEV &7→ &fYou must specify a value!"
             stop
-        set {_c::1} to text component from "&b&lKITDEV &7→ Set price of &7["
+        set {_c::1} to text component from "&b&lKITDEV &7→ Set scrapvalue of &7["
         if name of player's tool is set:
             set {_c::2} to text component from name of player's tool
         else:
             set {_c::2} to translate component from player's tool
         set hover event of {_c::2} to hover event showing player's tool
-        set {_c::3} to text component from "&7] to &e%arg-1%&f!"
+        set {_c::3} to text component from "&7] to level &e%arg-1%&f and amount &e%arg-2%&f!"
         set {_c} to merge components {_c::*}
         send components {_c} to command sender
         set int tag "exclusion:scrap_value" of custom nbt of player's tool to arg-1
+
         
 
 on right click:
