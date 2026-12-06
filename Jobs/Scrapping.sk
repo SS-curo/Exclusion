@@ -1,0 +1,129 @@
+function openScrapGUI(p: player):
+    set {_gui} to chest inventory with 6 rows named "&9&lSCRAPPING"
+    loop 54 times:
+        set slot (loop-number -1) of {_gui} to black stained glass pane without entire tooltip
+    set slot 38 of {_gui} to iron nugget with name "&3&lSTATS" with lore "&8Statistics", "" , "&9Money Made: %{scrapping::stats::moneymade::%uuid of {_p}%}%" and "&9Amount of items sold: %{scrapping::stats::amountitemssold::%uuid of {_p}%}%"
+    set slot 40 of {_gui} to iron nautilus armor with name "<##988ED9>&lSTART SCRAPPING" with lore "&8Button", "" and "&9Click to start scrapping the selected items" with hide attributes item flag
+    set slot 42 of {_gui} to diamond with name "&6&lUPGRADES" 
+    set slot 49 of {_gui} to snowball with name "&a&lMODE" with lore "&8Option", "", "&a<< MONEY MODE" and "&c<< SCRAPS MODE"
+    set slot 22 of {_gui} to player head with nbt from "{profile:{properties:[{name:""textures"",value:""eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGNlMzZmY2IxZTVmNmIzNjUxN2ZiYmViOWNiZjRiMGMwNWMzMGQ4YmRiNTE1NDgyNGU2MGU2ZDU1MGY1MjhlOSJ9fX0=""}]}}" without entire tooltip
+    set slot 23 of {_gui} to player head with nbt from "{profile:{properties:[{name:""textures"",value:""eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWNhZmQzMDY3ZjhhZmJhYTU4MTQzMDM4YzMwNzVkNGU1NDI5OWZiNTkwNWNlZTU5NmQ1MTdjYzdkMTY5OWM0NCJ9fX0=""}]}}" without entire tooltip
+    set slot 21 of {_gui} to player head with nbt from "{profile:{properties:[{name:""textures"",value:""eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjI1MDkzMmU1ZDA2ZDUzMzBmZjVlYWEzYTY0ZjAzZTk5NTRlZTAwZjdkZTc4NTVkNmZkOTViNGIwMTdhNjVhOCJ9fX0=""}]}}" without entire tooltip
+    set slot 12 of {_gui} to player head with nbt from "{profile:{properties:[{name:""textures"",value:""eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWM5YzY3YTlmMTY4NWNkMWRhNDNlODQxZmU3ZWJiMTdmNmFmNmVhMTJhN2UxZjI3MjJmNWU3ZjA4OThkYjlmMyJ9fX0=""}]}}" without entire tooltip
+    set slot 3 of {_gui} to player head with nbt from "{profile:{properties:[{name:""textures"",value:""eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTZhZGQyZWZkNmFkNTFkYjU3MTQxYWFlY2U2NTVjZmMxMDgwNjZlNzZhNDBkZjBhZDllOGMwMWViYmE0MTFjMiJ9fX0=""}]}}" without entire tooltip
+    set slot 4 of {_gui} to player head with nbt from "{profile:{properties:[{name:""textures"",value:""eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzM1YzFlZjEyN2Y1YzUyY2IzODlhOGFjNmRmM2Y2ZmM2NmNkMzdmMjYwOTRiM2UxZTc2ZDAxNzcxMTViYjA4ZiJ9fX0=""}]}}" without entire tooltip
+    set slot 5 of {_gui} to player head with nbt from "{profile:{properties:[{name:""textures"",value:""eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTU3ZWJlZDI1ZWUzZjgwZDZiYTM3NWY4YTk0MDk1Y2Q4OTE3NzMyNzQ0MDljMGFjNzI4MzkwMDQxN2MzNTllYSJ9fX0=""}]}}" without entire tooltip
+    set slot 14 of {_gui} to player head with nbt from "{profile:{properties:[{name:""textures"",value:""eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWExZWYzOThhMTdmMWFmNzQ3NzAxNDUxN2Y3ZjE0MWQ4ODZkZjQxYTMyYzczOGNjOGE4M2ZiNTAyOTdiZDkyMSJ9fX0=""}]}}" without entire tooltip
+    set slot 13 of {_gui} to lime stained glass pane without entire tooltip
+    open {_gui} to {_p}
+
+function checkIsScrapping(p: player) :: boolean:
+    if {-scrapping::%uuid of player%} is true:
+        return true
+    else:
+        return false
+
+
+function MoneyScrapItem(p: player, i: item):
+    if checkIsScrapping({_p}) is true:
+        send action bar "&e&lSCRAPPING →"
+
+
+
+
+
+
+
+
+
+on inventory click:
+    if name of event-inventory is "&9&lSCRAPPING":
+        cancel event
+        if event-slot is 40:
+            set {_item} to slot 13 of event-inventory
+            set {_mode} to slot 4 of event-inventory
+            if lore of {_mode} contains "&a<< MONEY MODE":
+                moneyscrapitem(player, {_item})
+            else:
+                itemscrapitem(player, {_item})
+        if event-slot is 49:
+            set {_mode} to event-item
+            if lore of {_mode} contains "&a<< MONEY MODE":
+                set slot 49 of player's current inventory to snowball with lore "&8Option", "", "&c<< MONEY MODE" and "&a<< SCRAPS MODE"
+                stop
+            set slot 49 of player's current inventory to snowball with lore "&8Option", "", "&a<< MONEY MODE" and "&c<< SCRAPS MODE"
+        if event-slot is 13:
+            if event-item is lime stained glass pane:
+                stop
+            set {_item} to event-item
+            set event-slot to lime stained glass pane
+            give player {_item}
+        if event-item is air:
+            stop
+        if clicked inventory is player's current inventory:
+            stop
+        if event-item is not set:
+            stop
+        set {_item} to slot 13 of player's current inventory
+        set slot 13 of player's current inventory to event-item
+        set event-slot to air
+        if {_item} is lime stained glass pane:
+            stop
+        give player {_item}
+
+on inventory close:
+    if name of event-inventory is "&9&lSCRAPPING":
+        set {_item} to slot 13 of event-inventory
+        if {_item} is lime stained glass pane:
+            stop
+        set slot 13 of event-inventory to air
+        if {-scrapping::%uuid of player%} is set:
+            stop
+        give {_item} to player
+
+
+command /scrapprice [<integer>]:
+    permission: exclusion.scrapprice
+    trigger:
+        if player's tool is air:
+            send "&b&lKITDEV &7→ &fYou are not able to set a &eSell price &ffor this item!"
+            stop
+        if arg-1 is not set:
+            send "&b&lKITDEV &7→ &fYou must specify a price!"
+            stop
+        set {_c::1} to text component from "&b&lKITDEV &7→ Set price of &7["
+        if name of player's tool is set:
+            set {_c::2} to text component from name of player's tool
+        else:
+            set {_c::2} to translate component from player's tool
+        set hover event of {_c::2} to hover event showing player's tool
+        set {_c::3} to text component from "&7] to &e%arg-1%&f!"
+        set {_c} to merge components {_c::*}
+        send components {_c} to command sender
+        set int tag "exclusion:scrap_price" of custom nbt of player's tool to arg-1
+
+command /scrapvalue [<integer>]:
+    permission: exclusion.scrapvalue
+    trigger:
+        if player's tool is air:
+            send "&b&lKITDEV &7→ &fYou are not able to set a &eSell price &ffor this item!"
+            stop
+        if arg-1 is not set:
+            send "&b&lKITDEV &7→ &fYou must specify a value!"
+            stop
+        set {_c::1} to text component from "&b&lKITDEV &7→ Set price of &7["
+        if name of player's tool is set:
+            set {_c::2} to text component from name of player's tool
+        else:
+            set {_c::2} to translate component from player's tool
+        set hover event of {_c::2} to hover event showing player's tool
+        set {_c::3} to text component from "&7] to &e%arg-1%&f!"
+        set {_c} to merge components {_c::*}
+        send components {_c} to command sender
+        set int tag "exclusion:scrap_value" of custom nbt of player's tool to arg-1
+        
+
+on right click:
+    if uncolored name of target is "SCRAPPING":
+        openScrapGUI(player)
+
