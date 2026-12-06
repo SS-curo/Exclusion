@@ -18,7 +18,7 @@ function openScrapGUI(p: player):
     open {_gui} to {_p}
 
 function checkIsScrapping(p: player) :: boolean:
-    if {-scrapping::%uuid of player%} is true:
+    if {-scrapping::%uuid of {_p}%} is true:
         return true
     else:
         return false
@@ -26,13 +26,33 @@ function checkIsScrapping(p: player) :: boolean:
 
 function MoneyScrapItem(p: player, i: item):
     if checkIsScrapping({_p}) is true:
-        send action bar "&e&lSCRAPPING →"
-
-
-
-
-
-
+        send action bar "&e&lSCRAPPING → &fYou cannot &escrap &fanother item while scrapping!" to {_p}
+        stop
+    set {_price} to int tag "exclusion:sell_price" of custom nbt of {_i}
+    if {_price} is not set:
+        send action bar "&e&lSCRAPPING → &fThis item can't be &escrapped&f!" to {_p}
+        stop
+    set {-scrapping::%uuid of {_p}%} to true
+    
+    set {_amount} to amount of {_i}
+    set {_priceWithoutLoss} to {_price} * {_amount}
+    set {_loss} to {_priceWithoutLoss} / {jobs::scrapping::upgrades::efficiency::%uuid of {_p}%} ? 2
+    set {_total} to {_priceWithoutLoss} - {_loss}
+    set {_speed} to {scrapping::upgrades::speed::%uuid of {_p}%} ? 1
+    
+    set {_time} to ceil(({_price} * 0.5)/ speed)
+    set {_payout} to {_total} / {_time}
+    send "&e&lSCRAPPING &7→ &fScrapping started....." to {_p}
+    close {_p}'s inventory
+    loop {_time} times:
+        set {_percent} to round(loop-value / {_time} * 100)
+        send action bar "&e&lSCRAPPING &7→ &fScrapped &e%%%{_percent}%" to {_p}
+        wait 1 seconds
+    send action bar "" to {_p}
+    
+    send "&e&lSCRAPPING &7→ &fScrapped for &e£%{_total}%" to {_p}
+    delete {-scrapping::%uuid of {_p}%}
+    add {_total} to {balance::%uuid of {_p}%}
 
 
 
@@ -43,7 +63,7 @@ on inventory click:
             set {_item} to slot 13 of event-inventory
             set {_mode} to slot 4 of event-inventory
             if lore of {_mode} contains "&a<< MONEY MODE":
-                moneyscrapitem(player, {_item})
+                MoneyScrapItem(player, {_item})
             else:
                 itemscrapitem(player, {_item})
         if event-slot is 49:
