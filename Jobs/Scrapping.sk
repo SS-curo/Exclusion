@@ -23,6 +23,18 @@ function checkIsScrapping(p: player) :: boolean:
     else:
         return false
 
+function ItemScrapItem(p: player, i: item):
+    if checkIsScrapping({_p} is true:
+        send action bar "&e&lSCRAPPING → &fYou cannot &escrap &fanother item while scrapping!" to {_p}
+        stop
+    set {_scrapValue} to int tag "exclusion:scrap_value" of custom nbt of {_i}
+    set {_scrapAmount} to int tag "exclusion:scrap_amount" of custom 
+    if {_scrapAmount} or {_scrapValue} is not set:
+        send action bar "&e&lSCRAPPING → &fThis item can't be &escrapped&f!" to {_p}
+        stop
+    
+    
+        
 
 function MoneyScrapItem(p: player, i: item):
     if checkIsScrapping({_p}) is true:
@@ -143,6 +155,7 @@ command /scrapvalue [<integer>] [<integer>]:
         set {_c} to merge components {_c::*}
         send components {_c} to command sender
         set int tag "exclusion:scrap_value" of custom nbt of player's tool to arg-1
+        set int tag "exclusion:scrap_amount" of custom nbt of player's tool to arg-2
 
         
 
