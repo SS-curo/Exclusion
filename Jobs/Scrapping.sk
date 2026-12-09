@@ -18,17 +18,28 @@ function openScrapGUI(p: player):
     open {_gui} to {_p}
 
 function checkIsScrapping(p: player) :: boolean:
-    if {-scrapping::%uuid of {_p}%} is true:
+    if {-scrapping::%uuid of {_p}%} is set:
         return true
     else:
         return false
 
+function ScrappingConfirmGUI(p: player):
+    set {_gui} to chest inventory with 3 rows named "&2&lCONFIM SCRAPPING"
+    loop 27 times:
+        set slot (loop-number -1) of {_gui} to black stained glass pane without entire tooltip
+    set slot 11 of {_gui} to red stained glass pane with name "&c&lCANCEL" with lore "&8Option", "" and "&cClick to cancel scrapping"
+    set slot 15 of {_gui} to green stained glass pane with name "&a&lCONFIR" with lore "&8Option", "" and "&aClick to continue scrapping"
+    set slot 4 of {_gui} to oak sign with name "&7Do you want to scrap or not?"
+    open {_gui} to {_p}
+    
+
+
 function ItemScrapItem(p: player, i: item):
-    if checkIsScrapping({_p} is true:
+    if checkIsScrapping({_p}) is true:
         send action bar "&e&lSCRAPPING → &fYou cannot &escrap &fanother item while scrapping!" to {_p}
         stop
     set {_scrapValue} to int tag "exclusion:scrap_value" of custom nbt of {_i}
-    set {_scrapAmount} to int tag "exclusion:scrap_amount" of custom 
+    set {_scrapAmount} to int tag "exclusion:scrap_amount" of custom nbt of {_i}
     if {_scrapAmount} or {_scrapValue} is not set:
         send action bar "&e&lSCRAPPING → &fThis item can't be &escrapped&f!" to {_p}
         stop
